@@ -1,0 +1,22 @@
+name: Verify and mirror public processing components
+on:
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  mirror:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - name: Hash every public file before immutable release upload
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: node scripts/mirror-components.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: verified-public-windows-components
+          path: windows-component-publication.json
+          if-no-files-found: error
