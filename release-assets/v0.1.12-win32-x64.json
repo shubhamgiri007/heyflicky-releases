@@ -1,0 +1,135 @@
+{
+  "version": "0.1.12",
+  "pins": [
+    {
+      "name": "heyflicky-0.1.12-win32-x64-core.zip",
+      "bytes": 127815197,
+      "sha256": "ac1e244b3393f278a9fee4dc950aaf3bf6af549663ee7a155769fb31a88cc922"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-core.zip.sha256",
+      "bytes": 102,
+      "sha256": "94e2362e6d44f6bdce59e8e317d6fe318e6da260a921690011d301fca2115bf6"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-ai-runtime.zip",
+      "bytes": 60545576,
+      "sha256": "700713aa4a1ca3f7167e41cbc9fa5d3b900d470210bde714753e32a94ffb04bc"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-ai-runtime.zip.sha256",
+      "bytes": 108,
+      "sha256": "95d4f97c299403f589c0426e5407a24623eb5e3770c6e68e881819e70336e01e"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-media.zip",
+      "bytes": 32570493,
+      "sha256": "48721d8221641bdd2e88978a36c054786a519980f73fe4c9f461461ff5674863"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-media.zip.sha256",
+      "bytes": 103,
+      "sha256": "fdf6acc4476845023c3e73115ceb0eeac3fa7dad7128b20eff7362d8656b96ab"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-office.zip",
+      "bytes": 529433996,
+      "sha256": "0f426bfe5d850bb0f995f0131f974a6122b39f50390611cc029fe5f0fcb1860c"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-office.zip.sha256",
+      "bytes": 104,
+      "sha256": "77ceb2f41ea1b8e4950842415f8ac2dee3a1ff32e75861c1b28fd63972e94ec5"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-pdf-advanced.zip",
+      "bytes": 119106633,
+      "sha256": "c567c0ddf980e1b0edfd0b449ac2cbd84b540b143849ee3fd8a53b16fda56d0f"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-pdf-advanced.zip.sha256",
+      "bytes": 110,
+      "sha256": "8fa60accdc1e95c7b92843d19c6b526b6d16936b1faf8be8217c921050932d3d"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-model-faces.zip",
+      "bytes": 1066874,
+      "sha256": "edf52a2cce6e2b9244aa1ebbc7e6c67c166e7b03f7c0f5d5230fbaeac69b97b4"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-model-faces.zip.sha256",
+      "bytes": 109,
+      "sha256": "134c27f91d41996dbf56bfa3bd2bd1108e52f125ced79bbace88a236ce8f8836"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-model-segment.zip",
+      "bytes": 164757523,
+      "sha256": "67390321cba7af93edd3f4dc2d5c521a4ee5da3947f74c6963471d04207d5485"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-model-segment.zip.sha256",
+      "bytes": 111,
+      "sha256": "b6605ecf4462620de4aa183011e00f24543dfc34a26cdc0d08f7926d4f010c78"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-model-summarize.zip",
+      "bytes": 195760849,
+      "sha256": "7072e43fa683a00375e03a4011abec42e3cff10a6177139b02f73b22140e2162"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-model-summarize.zip.sha256",
+      "bytes": 113,
+      "sha256": "bf4e2f0b25139b8c3f248c217418d82224eaa5e8b3dad5816eea707160c88407"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-model-transcribe.zip",
+      "bytes": 27916844,
+      "sha256": "0c66e0351eeee0d87b95324fca642132d5e9faf6d3e4955e164b573b270655f9"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-model-transcribe.zip.sha256",
+      "bytes": 114,
+      "sha256": "916fe9f5bfcb9102c6a5eacb7a07c2d73f1e671a175b18f03c78c57eca8968a7"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-model-translate-from-english.zip",
+      "bytes": 60743448,
+      "sha256": "a564c4210de08fb8f288f2f8e70748475bcf87207d05868954109c4b8b2f05aa"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-model-translate-from-english.zip.sha256",
+      "bytes": 126,
+      "sha256": "642e5d80eb7627e095ee49fec862a91df2cd033701801783edc2aebaadbc90c4"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-model-translate-to-english.zip",
+      "bytes": 72471250,
+      "sha256": "e8e89d2ef36ac7e74a381b490a9e9433c2f1c52501de06f522bcfe0963e3ced7"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-model-translate-to-english.zip.sha256",
+      "bytes": 124,
+      "sha256": "73b7306497e63454c72c17f2ae78065a99c132015172919377ddd64dbb3891d4"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-model-upscale.zip",
+      "bytes": 4032996,
+      "sha256": "a739cba4d5af92aa3acd54d353f04db19d9ffcf4fc1d5483f13c36cf116147a0"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-model-upscale.zip.sha256",
+      "bytes": 111,
+      "sha256": "80fbeae7bed6c00130cdc71242c20b8536e6b8a910926b8b3e76623e77e248cd"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-corresponding-sources.zip",
+      "bytes": 985361286,
+      "sha256": "1ef61f233ce108665f1d066e0800dc7c8c068baf9efa82c29c14cc8c90176e80"
+    },
+    {
+      "name": "heyflicky-0.1.12-win32-x64-corresponding-sources.zip.sha256",
+      "bytes": 119,
+      "sha256": "a8fe6a56750eaec816c7448fe57968134e2c6f14db405feeee38f5effb634545"
+    }
+  ]
+}

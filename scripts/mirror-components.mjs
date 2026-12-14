@@ -7,13 +7,20 @@ import {createHash} from 'node:crypto';
 import os from 'node:os';
 import path from 'node:path';
 if(process.env.GITHUB_REPOSITORY!=='shubhamgiri007/heyflicky-releases'||process.env.GITHUB_ACTIONS!=='true')throw Error('Run only in this public release repository.');
-const config=JSON.parse(await fs.readFile('release-assets/v0.1.9-win32-x64.json','utf8')),repo='/repos/shubhamgiri007/heyflicky-releases',version='0.1.9';
+const config=JSON.parse(await fs.readFile('release-assets/v0.1.12-win32-x64.json','utf8')),repo='/repos/shubhamgiri007/heyflicky-releases',version='0.1.12';
 const ids=['core','ai-runtime','media','office','pdf-advanced','model-faces','model-segment','model-summarize','model-transcribe','model-translate-from-english','model-translate-to-english','model-upscale'];
-const names=new Set([...ids.map(id=>`heyflicky-${version}-win32-x64-${id}.zip`),`heyflicky-${version}-win32-x64-corresponding-sources.zip`].flatMap(n=>[n,n+'.sha256']));
-if(config.version!==version||config.pins.length!==26||new Set(config.pins.map(p=>p.name)).size!==26||config.pins.some(p=>!names.has(p.name)||!Number.isSafeInteger(p.bytes)||p.bytes<1||p.bytes>=2**31||!/^[a-f0-9]{64}$/.test(p.sha256)))throw Error('Invalid public pins.');
+if(config.version!==version||config.pins.length!==26||new Set(config.pins.map(p=>p.name)).size!==26||config.pins.some(p=>!Number.isSafeInteger(p.bytes)||p.bytes<1||p.bytes>=2**31||!/^[a-f0-9]{64}$/.test(p.sha256)))throw Error('Invalid public pins.');
+const names=new Set(),prefix=`heyflicky-${version}-win32-x64-`;
+for(const id of ids){
+ const matches=config.pins.filter(p=>p.name===prefix+id+'.zip'||p.name===prefix+id+'.'+p.sha256.slice(0,16)+'.zip');
+ if(matches.length!==1)throw Error('One exact content-bound archive is required per component.');
+ names.add(matches[0].name);names.add(matches[0].name+'.sha256');
+}
+names.add(prefix+'corresponding-sources.zip');names.add(prefix+'corresponding-sources.zip.sha256');
+if(names.size!==26||config.pins.some(p=>!names.has(p.name)))throw Error('Invalid public component filename or checksum pair.');
 const headers={Authorization:'Bearer '+process.env.GH_TOKEN,Accept:'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'};
 async function api(endpoint,options={}){const r=await fetch('https://api.github.com'+endpoint,{headers,...options,signal:AbortSignal.timeout(30000)});if(!r.ok)throw Error('Release API HTTP '+r.status);return r.json();}
-const release=await api(repo+'/releases/tags/v'+version);if(release.id!==480606554||release.draft)throw Error('Unexpected public release.');
+const release=await api(repo+'/releases/tags/v'+version);if(release.id!==481803098||release.draft)throw Error('Unexpected public release.');
 const folder=await fs.mkdtemp(path.join(os.tmpdir(),'heyflicky-public-mirror-')),results=[];
 try{for(const pin of config.pins){
  const old=release.assets.find(a=>a.name===pin.name);if(old){if(old.size!==pin.bytes||old.digest!=='sha256:'+pin.sha256||old.state!=='uploaded')throw Error('Never overwrite immutable release bytes.');results.push({id:old.id,...pin,url:old.browser_download_url});continue;}
