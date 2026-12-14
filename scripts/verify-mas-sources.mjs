@@ -1,15 +1,15 @@
-// Anonymous read-only verification of the exact corresponding sources for build 15.
+// Anonymous read-only verification of the exact corresponding sources for build 16.
 import fs from 'node:fs/promises';
 import {createHash} from 'node:crypto';
 if (process.env.GITHUB_REPOSITORY !== 'shubhamgiri007/heyflicky-releases' || process.env.GITHUB_ACTIONS !== 'true') throw Error('Run only in the public release repository.');
-const filename = 'heyflicky-0.1.14-darwin-arm64-corresponding-sources.zip';
+const filename = 'heyflicky-0.1.15-darwin-arm64-corresponding-sources.zip';
 const pins = [
-  {name: filename, bytes: 1001624721, sha256: '5c1ea8072ba4457a125780331a86937db584d634ac661b820276b87d09c24bb7'},
-  {name: filename + '.sha256', bytes: 122, sha256: '379e219c91a0a49c643adb2539fd0acb35b4bc079746f6aea809bff7ea830f7d'},
+  {name: filename, bytes: 1001624721, sha256: '9bf214160816d533d6bf6e5a5a34afb4ea99a4ebb3613be1a06ae10db10ec370'},
+  {name: filename + '.sha256', bytes: 122, sha256: 'c9cb69d8d3c759e1d6365d0b2c2d7503d27b4b5be2de336f95bd1a791deb9e49'},
 ];
 const results = [];
 for (const pin of pins) {
-  const url = 'https://github.com/shubhamgiri007/heyflicky-releases/releases/download/v0.1.14/' + pin.name;
+  const url = 'https://github.com/shubhamgiri007/heyflicky-releases/releases/download/v0.1.15/' + pin.name;
   const response = await fetch(url, {signal: AbortSignal.timeout(480000)});
   if (!response.ok || Number(response.headers.get('content-length')) !== pin.bytes) throw Error('Public source status or size differs.');
   const finalURL = new URL(response.url);
@@ -27,4 +27,4 @@ for (const pin of pins) {
   results.push({name: pin.name, bytes, sha256, url, anonymous: true, complete: true});
   console.log('Verified full anonymous transfer:', pin.name, bytes);
 }
-await fs.writeFile('mac-app-store-source-verification.json', JSON.stringify({passed: true, releaseID: 481864530, build: 15, checkedAt: new Date().toISOString(), results}, null, 2) + '\n');
+await fs.writeFile('mac-app-store-source-verification.json', JSON.stringify({passed: true, releaseID: 482074528, build: 16, checkedAt: new Date().toISOString(), results}, null, 2) + '\n');
